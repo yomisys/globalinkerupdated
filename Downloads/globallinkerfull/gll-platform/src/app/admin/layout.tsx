@@ -26,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="w-60 flex-shrink-0 flex flex-col" style={{ background:'var(--navy)' }}>
         <div className="p-5 border-b" style={{ borderColor:'rgba(255,255,255,0.1)' }}>
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/gll-logo.jpg" alt="GLL" width={32} height={32} className="rounded-lg object-cover" />
+            <Image src="/gll-logo.jpg" alt="GLL" width={70} height={32} className="rounded-lg object-contain bg-white" />
             <span style={{ color:'var(--gold)', fontFamily:'Playfair Display, serif', fontWeight:700, fontSize:'0.95rem' }}>GLL Admin</span>
           </Link>
         </div>
