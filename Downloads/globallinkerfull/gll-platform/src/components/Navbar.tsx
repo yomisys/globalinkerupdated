@@ -30,6 +30,7 @@ export default function Navbar() {
             <Link href="/network" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Network</Link>
             <Link href="/services" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Services</Link>
             <Link href="/talent-pool" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Join Talent Pool</Link>
+            <Link href="/post-a-job" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Post a Job</Link>
             <Link href="/contact" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Contact</Link>
           </div>
           <div className="hidden md:flex items-center gap-3">

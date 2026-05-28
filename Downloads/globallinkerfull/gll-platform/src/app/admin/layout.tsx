@@ -1,13 +1,15 @@
 import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Users, Briefcase, MessageSquare, FileText, LogOut, ClipboardList } from 'lucide-react'
+import { LayoutDashboard, Users, Briefcase, MessageSquare, LogOut, ClipboardList, Inbox } from 'lucide-react'
 import Image from 'next/image'
+import { prisma } from '@/lib/prisma'
 
-const NAV = [
+const NAV_BASE = [
   ['/admin', LayoutDashboard, 'Overview'],
   ['/admin/talent-pool', Users, 'Talent Pool'],
   ['/admin/jobs', Briefcase, 'Jobs'],
+  ['/admin/job-submissions', Inbox, 'Job Submissions'],
   ['/admin/applications', ClipboardList, 'Applications'],
   ['/admin/inquiries', MessageSquare, 'B2B Inquiries'],
 ]
@@ -15,6 +17,8 @@ const NAV = [
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
   if ((session?.user as any)?.role !== 'ADMIN') redirect('/')
+
+  const pendingSubmissions = await prisma.jobListing.count({ where: { submissionStatus: 'PENDING' } })
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background:'var(--bg)' }}>
@@ -27,10 +31,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
         </div>
         <nav className="flex-1 p-4 space-y-1">
-          {NAV.map(([href, Icon, label]: any) => (
+          {NAV_BASE.map(([href, Icon, label]: any) => (
             <Link key={href} href={href}
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-white/70 hover:text-white hover:bg-white/10">
-              <Icon size={16} />{label}
+              <Icon size={16} />
+              <span className="flex-1">{label}</span>
+              {href === '/admin/job-submissions' && pendingSubmissions > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-xs font-bold" style={{ background: '#F5A623', color: 'white' }}>
+                  {pendingSubmissions}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
