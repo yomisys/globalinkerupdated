@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+﻿import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
@@ -63,7 +63,7 @@ export default async function ApplicationsPage() {
 
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }}>
+              <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }}>
                 My Applications
               </h1>
               <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
@@ -87,7 +87,7 @@ export default async function ApplicationsPage() {
                 const count = statuses.reduce((s, st) => s + (counts[st] ?? 0), 0)
                 return (
                   <div key={label} className="card p-4 text-center">
-                    <p style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.75rem', fontWeight: 700, color }}>{count}</p>
+                    <p style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.75rem', fontWeight: 700, color }}>{count}</p>
                     <p className="text-xs mt-0.5" style={{ color: 'var(--muted)' }}>{label}</p>
                   </div>
                 )
@@ -120,13 +120,13 @@ export default async function ApplicationsPage() {
                             {app.job.title} <ExternalLink size={13} className="opacity-50" />
                           </Link>
                           <p className="text-sm mt-0.5" style={{ color: 'var(--muted)' }}>
-                            {app.job.companyName} · {app.job.location}
+                            {app.job.companyName} Â· {app.job.location}
                           </p>
                           <div className="flex flex-wrap gap-3 mt-1 text-xs" style={{ color: 'var(--muted)' }}>
                             <span>{app.job.jobType?.replace('_', '-')}</span>
                             <span>{app.job.experienceLevel}</span>
                             {app.job.salaryVisible && app.job.salaryMin && (
-                              <span>₦{app.job.salaryMin.toLocaleString()} – ₦{(app.job.salaryMax ?? 0).toLocaleString()}/mo</span>
+                              <span>â‚¦{app.job.salaryMin.toLocaleString()} â€“ â‚¦{(app.job.salaryMax ?? 0).toLocaleString()}/mo</span>
                             )}
                           </div>
                         </div>
@@ -165,3 +165,4 @@ export default async function ApplicationsPage() {
     </div>
   )
 }
+

@@ -111,7 +111,7 @@ export default function ProfilePage() {
             {/* Name + headline */}
             <div className="mb-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', color: 'var(--navy)' }}>
+                <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.5rem', color: 'var(--navy)' }}>
                   {user.name}
                 </h1>
                 {profile?.isVerified && (

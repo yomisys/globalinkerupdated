@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
@@ -56,7 +56,7 @@ export default function PeoplePage() {
     <div className="min-h-screen py-10 px-4" style={{ background: 'var(--bg)' }}>
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
-          <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }}>
+          <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }}>
             GLL Network Members
           </h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
@@ -70,7 +70,7 @@ export default function PeoplePage() {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--muted)' }} />
             <input value={q} onChange={e => setQ(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && fetchPeople()}
-              placeholder="Search by name or headline…" className="form-input pl-8 text-sm" />
+              placeholder="Search by name or headlineâ€¦" className="form-input pl-8 text-sm" />
           </div>
           <select value={industry} onChange={e => setIndustry(e.target.value)} className="form-input text-sm w-48">
             <option value="">All Industries</option>
@@ -96,7 +96,7 @@ export default function PeoplePage() {
           </div>
         ) : users.length === 0 ? (
           <div className="text-center py-20 card">
-            <p className="text-4xl mb-4">🔍</p>
+            <p className="text-4xl mb-4">ðŸ”</p>
             <p className="font-medium" style={{ color: 'var(--navy)' }}>No members found</p>
             <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>Try a different search or industry filter</p>
           </div>
@@ -166,13 +166,14 @@ export default function PeoplePage() {
         {pages > 1 && (
           <div className="flex justify-center gap-2 mt-8">
             <button disabled={page <= 1} onClick={() => setPage(p => p - 1)}
-              className="btn-outline px-5 py-2 text-sm disabled:opacity-40">← Prev</button>
+              className="btn-outline px-5 py-2 text-sm disabled:opacity-40">â† Prev</button>
             <span className="px-4 py-2 text-sm" style={{ color: 'var(--muted)' }}>Page {page} of {pages}</span>
             <button disabled={page >= pages} onClick={() => setPage(p => p + 1)}
-              className="btn-outline px-5 py-2 text-sm disabled:opacity-40">Next →</button>
+              className="btn-outline px-5 py-2 text-sm disabled:opacity-40">Next â†’</button>
           </div>
         )}
       </div>
     </div>
   )
 }
+

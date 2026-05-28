@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect } from 'react'
 import { timeAgo } from '@/lib/utils'
@@ -53,11 +53,11 @@ export default function AdminInquiriesPage() {
     return acc
   }, {} as Record<string, any[]>)
 
-  if (loading) return <div className="p-8 text-sm" style={{ color: 'var(--muted)' }}>Loading…</div>
+  if (loading) return <div className="p-8 text-sm" style={{ color: 'var(--muted)' }}>Loadingâ€¦</div>
 
   return (
     <div className="p-8">
-      <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }} className="mb-6">
+      <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }} className="mb-6">
         B2B Inquiries <span className="text-xl font-normal" style={{ color: 'var(--muted)' }}>({inquiries.length})</span>
       </h1>
       <div className="flex gap-4 overflow-x-auto pb-4">
@@ -97,7 +97,7 @@ export default function AdminInquiriesPage() {
                         </div>
                       )}
                       {inq.message && (
-                        <p className="text-xs italic" style={{ color: 'var(--muted)' }}>"{inq.message.slice(0, 120)}{inq.message.length > 120 ? '…' : ''}"</p>
+                        <p className="text-xs italic" style={{ color: 'var(--muted)' }}>"{inq.message.slice(0, 120)}{inq.message.length > 120 ? 'â€¦' : ''}"</p>
                       )}
                     </div>
                   )}
@@ -110,7 +110,7 @@ export default function AdminInquiriesPage() {
                         disabled={moving === inq.id}
                         className="text-xs px-2 py-1 rounded-lg disabled:opacity-50"
                         style={{ background: 'var(--navy)', color: 'white' }}>
-                        → {NEXT_STATUS[status as InquiryStatus]?.replace('_', ' ')}
+                        â†’ {NEXT_STATUS[status as InquiryStatus]?.replace('_', ' ')}
                       </button>
                     )}
                     {status !== 'LOST' && status !== 'CONVERTED' && (
@@ -141,3 +141,4 @@ export default function AdminInquiriesPage() {
     </div>
   )
 }
+

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -36,7 +36,7 @@ export default function LoginPage() {
           <Link href="/" className="inline-block mb-6">
             <Image src="/gll-logo.jpg" alt="Global Linkers Ltd" width={220} height={56} className="rounded-xl object-contain mx-auto" />
           </Link>
-          <h1 style={{ fontFamily:'Playfair Display, serif', fontSize:'1.75rem', color:'var(--text)' }}>Welcome back</h1>
+          <h1 style={{ fontFamily:'Nunito, sans-serif', fontSize:'1.75rem', color:'var(--text)' }}>Welcome back</h1>
           <p className="text-sm mt-1" style={{ color:'var(--muted)' }}>Sign in to your GLL account</p>
         </div>
         <div className="card p-8">
@@ -56,7 +56,7 @@ export default function LoginPage() {
               </div>
               <div className="relative">
                 <input type={show?'text':'password'} required value={password} onChange={e => setPassword(e.target.value)}
-                  className="form-input pr-10" placeholder="••••••••" />
+                  className="form-input pr-10" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" />
                 <button type="button" onClick={() => setShow(!show)}
                   className="absolute right-3 top-1/2 -translate-y-1/2" style={{ color:'var(--muted)' }}>
                   {show ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -81,3 +81,4 @@ export default function LoginPage() {
     </div>
   )
 }
+

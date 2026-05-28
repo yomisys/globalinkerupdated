@@ -14,7 +14,7 @@ export default async function EditJobPage({ params }: { params: Promise<{ id: st
       <Link href="/admin/jobs" className="flex items-center gap-1 text-sm mb-6 hover:underline" style={{ color: 'var(--muted)' }}>
         <ChevronLeft size={14} /> Back to Jobs
       </Link>
-      <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }} className="mb-2">
+      <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }} className="mb-2">
         Edit Job
       </h1>
       <p className="text-sm mb-8" style={{ color: 'var(--muted)' }}>{job.title} · {job.companyName}</p>

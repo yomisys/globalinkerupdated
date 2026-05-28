@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -37,8 +37,8 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center" style={{ background:'var(--bg)' }}>
       <div className="text-center">
         <CheckCircle size={56} className="mx-auto mb-4" style={{ color:'var(--gold)' }} />
-        <h2 style={{ fontFamily:'Playfair Display, serif', fontSize:'1.5rem', color:'var(--navy)' }}>Account Created!</h2>
-        <p className="text-sm mt-2" style={{ color:'var(--muted)' }}>Redirecting to sign in…</p>
+        <h2 style={{ fontFamily:'Nunito, sans-serif', fontSize:'1.5rem', color:'var(--navy)' }}>Account Created!</h2>
+        <p className="text-sm mt-2" style={{ color:'var(--muted)' }}>Redirecting to sign inâ€¦</p>
       </div>
     </div>
   )
@@ -50,7 +50,7 @@ export default function RegisterPage() {
           <Link href="/" className="inline-block mb-6">
             <Image src="/gll-logo.jpg" alt="Global Linkers Ltd" width={220} height={56} className="rounded-xl object-contain mx-auto" />
           </Link>
-          <h1 style={{ fontFamily:'Playfair Display, serif', fontSize:'1.75rem', color:'var(--text)' }}>Create your account</h1>
+          <h1 style={{ fontFamily:'Nunito, sans-serif', fontSize:'1.75rem', color:'var(--text)' }}>Create your account</h1>
           <p className="text-sm mt-1" style={{ color:'var(--muted)' }}>Join the GLL network today</p>
         </div>
         <div className="card p-8">
@@ -80,7 +80,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <button type="submit" disabled={loading} className="btn-navy w-full justify-center py-3">
-              {loading ? <><Loader2 size={16} className="animate-spin" /> Creating account…</> : 'Create Account'}
+              {loading ? <><Loader2 size={16} className="animate-spin" /> Creating accountâ€¦</> : 'Create Account'}
             </button>
           </form>
           <p className="text-center text-sm mt-6" style={{ color:'var(--muted)' }}>
@@ -92,3 +92,4 @@ export default function RegisterPage() {
     </div>
   )
 }
+

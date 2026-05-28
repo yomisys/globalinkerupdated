@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -67,7 +67,7 @@ export default function EditProfilePage() {
           className="flex items-center gap-1 text-sm mb-6 hover:underline" style={{ color: 'var(--muted)' }}>
           <ChevronLeft size={14} /> Back to profile
         </Link>
-        <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.75rem', color: 'var(--navy)' }} className="mb-8">
+        <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.75rem', color: 'var(--navy)' }} className="mb-8">
           Edit Profile
         </h1>
 
@@ -120,7 +120,7 @@ export default function EditProfilePage() {
             <h2 className="font-semibold mb-5" style={{ color: 'var(--navy)' }}>About</h2>
             <textarea value={form.bio} onChange={e => set('bio', e.target.value)}
               rows={5} className="form-input"
-              placeholder="Share your professional background, expertise, and what you're passionate about…" />
+              placeholder="Share your professional background, expertise, and what you're passionate aboutâ€¦" />
           </div>
 
           {/* Skills */}
@@ -129,7 +129,7 @@ export default function EditProfilePage() {
             <div className="flex gap-2 mb-3">
               <input value={skillInput} onChange={e => setSkillInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSkill() } }}
-                className="form-input flex-1" placeholder="Type a skill and press Enter…" />
+                className="form-input flex-1" placeholder="Type a skill and press Enterâ€¦" />
               <button type="button" onClick={addSkill} className="btn-navy px-4 text-sm">Add</button>
             </div>
             {form.skills.length > 0 && (
@@ -186,7 +186,7 @@ export default function EditProfilePage() {
             <Link href={`/profile/${session?.user?.id}`} className="btn-outline px-6 py-2.5">Cancel</Link>
             <button onClick={save} disabled={saving || saved}
               className="btn-gold px-8 py-2.5 disabled:opacity-60">
-              {saved ? '✓ Saved!' : saving ? 'Saving…' : 'Save Profile'}
+              {saved ? 'âœ“ Saved!' : saving ? 'Savingâ€¦' : 'Save Profile'}
             </button>
           </div>
         </div>
@@ -194,3 +194,4 @@ export default function EditProfilePage() {
     </div>
   )
 }
+

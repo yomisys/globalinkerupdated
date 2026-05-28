@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+﻿import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
@@ -36,7 +36,7 @@ export default async function DashboardPage() {
       <main className="flex-1" style={{ background:'var(--bg)' }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="mb-8">
-            <h1 style={{ fontFamily:'Playfair Display, serif', fontSize:'2rem', color:'var(--navy)' }}>
+            <h1 style={{ fontFamily:'Nunito, sans-serif', fontSize:'2rem', color:'var(--navy)' }}>
               Welcome, {session.user.name?.split(' ')[0]}
             </h1>
             <p className="text-sm mt-1" style={{ color:'var(--muted)' }}>Here&apos;s your activity dashboard</p>
@@ -53,7 +53,7 @@ export default async function DashboardPage() {
                   <Icon size={22} style={{ color:'var(--navy)' }} />
                 </div>
                 <div>
-                  <div style={{ fontFamily:'Playfair Display, serif', fontSize:'1.5rem', color:'var(--navy)', fontWeight:700 }}>{val}</div>
+                  <div style={{ fontFamily:'Nunito, sans-serif', fontSize:'1.5rem', color:'var(--navy)', fontWeight:700 }}>{val}</div>
                   <div className="text-sm" style={{ color:'var(--muted)' }}>{label}</div>
                 </div>
               </Link>
@@ -122,3 +122,4 @@ export default async function DashboardPage() {
     </div>
   )
 }
+

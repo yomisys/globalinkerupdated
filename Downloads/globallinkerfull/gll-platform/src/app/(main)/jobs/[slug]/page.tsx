@@ -56,7 +56,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                  <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.75rem', color: 'var(--navy)' }}>{job.title}</h1>
+                  <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.75rem', color: 'var(--navy)' }}>{job.title}</h1>
                   <p className="text-lg mt-1" style={{ color: 'var(--muted)' }}>{job.companyName}</p>
                 </div>
                 <div className="flex gap-2">
@@ -148,7 +148,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
         {/* Related jobs */}
         {related.length > 0 && (
           <div className="mt-12">
-            <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', color: 'var(--navy)' }} className="mb-5">
+            <h2 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.5rem', color: 'var(--navy)' }} className="mb-5">
               Similar Jobs in {job.industry}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

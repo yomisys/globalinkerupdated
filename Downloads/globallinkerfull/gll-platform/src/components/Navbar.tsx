@@ -16,14 +16,11 @@ export default function Navbar() {
     : '?'
 
   return (
-    <nav style={{ background: 'var(--navy)' }} className="sticky top-0 z-50 shadow-lg">
+    <nav style={{ background: '#0A3D91' }} className="sticky top-0 z-50 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/gll-logo.jpg" alt="GLL" width={80} height={36} className="rounded-lg object-contain bg-white" />
-            <span style={{ color: 'var(--gold)', fontFamily: 'Playfair Display, serif', fontWeight: 700, fontSize: '1.1rem' }}>
-              Global Linkers Ltd
-            </span>
+          <Link href="/" className="flex items-center">
+            <Image src="/gll-logo-navy.jpg" alt="Global Linkers Ltd" width={200} height={52} className="object-contain" style={{ height: '42px', width: 'auto' }} />
           </Link>
           <div className="hidden md:flex items-center gap-6">
             <Link href="/jobs" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Jobs</Link>
@@ -95,7 +92,7 @@ export default function Navbar() {
         </div>
       </div>
       {open && (
-        <div style={{ background: 'var(--navy-dark)' }} className="md:hidden border-t border-white/10 px-4 py-4 space-y-3">
+        <div style={{ background: '#062870' }} className="md:hidden border-t border-white/10 px-4 py-4 space-y-3">
           <Link href="/jobs" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Jobs</Link>
           <Link href="/network" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Network</Link>
           <Link href="/services" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Services</Link>

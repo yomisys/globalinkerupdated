@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+﻿import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { LayoutDashboard, Users, Briefcase, MessageSquare, LogOut, ClipboardList, Inbox } from 'lucide-react'
@@ -27,7 +27,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="p-5 border-b" style={{ borderColor:'rgba(255,255,255,0.1)' }}>
           <Link href="/" className="flex items-center gap-3">
             <Image src="/gll-logo.jpg" alt="GLL" width={70} height={32} className="rounded-lg object-contain bg-white" />
-            <span style={{ color:'var(--gold)', fontFamily:'Playfair Display, serif', fontWeight:700, fontSize:'0.95rem' }}>GLL Admin</span>
+            <span style={{ color:'var(--gold)', fontFamily:'Nunito, sans-serif', fontWeight:700, fontSize:'0.95rem' }}>GLL Admin</span>
           </Link>
         </div>
         <nav className="flex-1 p-4 space-y-1">
@@ -64,3 +64,4 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     </div>
   )
 }
+

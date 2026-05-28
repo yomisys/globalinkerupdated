@@ -1,0 +1,50 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gll_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gll_user
+      POSTGRES_PASSWORD: gll_secret_2025
+      POSTGRES_DB: gll_platform
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5436:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gll_user -d gll_platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: gll_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: gll_minio_admin
+      MINIO_ROOT_PASSWORD: gll_minio_secret_2025
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9010:9000"
+      - "9011:9001"
+
+  # Uncomment for VPS production deployment:
+  # app:
+  #   build: .
+  #   container_name: gll_app
+  #   restart: unless-stopped
+  #   ports:
+  #     - "3000:3000"
+  #   env_file: .env
+  #   depends_on:
+  #     - postgres
+  #     - minio
+
+volumes:
+  postgres_data:
+  minio_data:

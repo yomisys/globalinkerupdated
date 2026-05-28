@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
@@ -8,10 +8,10 @@ export default function NotFound() {
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-4" style={{ background: 'var(--bg)' }}>
         <div className="text-center max-w-md">
-          <p style={{ fontFamily: 'Playfair Display, serif', fontSize: '6rem', fontWeight: 800, color: 'var(--navy)', lineHeight: 1 }}>
+          <p style={{ fontFamily: 'Nunito, sans-serif', fontSize: '6rem', fontWeight: 800, color: 'var(--navy)', lineHeight: 1 }}>
             404
           </p>
-          <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', color: 'var(--navy)' }} className="mt-4 mb-2">
+          <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.5rem', color: 'var(--navy)' }} className="mt-4 mb-2">
             Page not found
           </h1>
           <p className="text-sm mb-8" style={{ color: 'var(--muted)' }}>
@@ -27,3 +27,4 @@ export default function NotFound() {
     </div>
   )
 }
+

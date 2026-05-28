@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect, useCallback } from 'react'
 import { timeAgo } from '@/lib/utils'
@@ -47,7 +47,7 @@ export default function AdminApplicationsPage() {
   return (
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }}>
+        <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }}>
           Applications <span className="text-xl font-normal" style={{ color: 'var(--muted)' }}>({total})</span>
         </h1>
       </div>
@@ -81,7 +81,7 @@ export default function AdminApplicationsPage() {
                 ))
               ) : applications.map(app => (
                 <tr key={app.id} style={{ borderTop: '1px solid var(--border)' }} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 font-medium whitespace-nowrap">{app.applicant?.name ?? '—'}</td>
+                  <td className="px-4 py-3 font-medium whitespace-nowrap">{app.applicant?.name ?? 'â€”'}</td>
                   <td className="px-4 py-3 text-xs" style={{ color: 'var(--muted)' }}>{app.applicant?.email}</td>
                   <td className="px-4 py-3 max-w-40">
                     <div className="truncate font-medium text-xs">{app.job?.title}</div>
@@ -113,11 +113,12 @@ export default function AdminApplicationsPage() {
 
       {pages > 1 && (
         <div className="flex justify-center gap-2 mt-6">
-          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">← Prev</button>
+          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">â† Prev</button>
           <span className="px-4 py-2 text-sm" style={{ color: 'var(--muted)' }}>Page {page} of {pages}</span>
-          <button disabled={page >= pages} onClick={() => setPage(p => p + 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">Next →</button>
+          <button disabled={page >= pages} onClick={() => setPage(p => p + 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">Next â†’</button>
         </div>
       )}
     </div>
   )
 }
+

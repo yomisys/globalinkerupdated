@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
@@ -57,7 +57,7 @@ export default function AdminJobsPage() {
   return (
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }}>
+        <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }}>
           Job Listings <span className="text-xl font-normal" style={{ color: 'var(--muted)' }}>({total})</span>
         </h1>
         <Link href="/admin/jobs/new" className="btn-gold flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function AdminJobsPage() {
       <div className="card p-4 mb-6 flex flex-wrap gap-3 items-center">
         <input value={q} onChange={e => setQ(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && fetchJobs()}
-          placeholder="Search title or company…" className="form-input flex-1 min-w-48 text-sm" />
+          placeholder="Search title or companyâ€¦" className="form-input flex-1 min-w-48 text-sm" />
         <select value={status} onChange={e => setStatus(e.target.value)} className="form-input text-sm w-36">
           <option value="">All Status</option>
           <option value="active">Active</option>
@@ -107,7 +107,7 @@ export default function AdminJobsPage() {
                   <td className="px-4 py-3 whitespace-nowrap text-xs">{job.jobType}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-xs">{job.experienceLevel}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-xs">
-                    {job.salaryVisible ? formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency) : '—'}
+                    {job.salaryVisible ? formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency) : 'â€”'}
                   </td>
                   <td className="px-4 py-3 text-center font-semibold" style={{ color: 'var(--navy)' }}>
                     {job._count?.applications ?? 0}
@@ -152,18 +152,19 @@ export default function AdminJobsPage() {
         {!loading && jobs.length === 0 && (
           <div className="text-center py-12" style={{ color: 'var(--muted)' }}>
             No jobs found.{' '}
-            <Link href="/admin/jobs/new" style={{ color: 'var(--gold)' }}>Add the first one →</Link>
+            <Link href="/admin/jobs/new" style={{ color: 'var(--gold)' }}>Add the first one â†’</Link>
           </div>
         )}
       </div>
 
       {pages > 1 && (
         <div className="flex justify-center gap-2 mt-6">
-          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">← Prev</button>
+          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">â† Prev</button>
           <span className="px-4 py-2 text-sm" style={{ color: 'var(--muted)' }}>Page {page} of {pages}</span>
-          <button disabled={page >= pages} onClick={() => setPage(p => p + 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">Next →</button>
+          <button disabled={page >= pages} onClick={() => setPage(p => p + 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">Next â†’</button>
         </div>
       )}
     </div>
   )
 }
+

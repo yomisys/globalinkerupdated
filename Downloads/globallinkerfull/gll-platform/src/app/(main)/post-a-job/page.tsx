@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -79,7 +79,7 @@ export default function PostAJobPage() {
           <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6" style={{ background: '#dcfce7' }}>
             <CheckCircle size={32} style={{ color: '#16a34a' }} />
           </div>
-          <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.75rem', color: 'var(--navy)' }} className="mb-3">
+          <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '1.75rem', color: 'var(--navy)' }} className="mb-3">
             Submission Received!
           </h1>
           <p className="mb-2" style={{ color: 'var(--muted)' }}>
@@ -87,7 +87,7 @@ export default function PostAJobPage() {
             <strong>{form.title}</strong> at <strong>{form.companyName}</strong> has been submitted for review.
           </p>
           <p className="text-sm mb-8" style={{ color: 'var(--muted)' }}>
-            Our team will review and approve it within 1–2 business days. We'll notify you at{' '}
+            Our team will review and approve it within 1â€“2 business days. We'll notify you at{' '}
             <strong>{form.submittedByEmail}</strong> once it's live on the job board.
           </p>
           <div className="flex gap-3 justify-center">
@@ -109,11 +109,11 @@ export default function PostAJobPage() {
             style={{ background: '#fef3c7', color: '#b45309' }}>
             <Briefcase size={14} /> For Employers
           </div>
-          <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2.5rem', color: 'var(--navy)' }} className="mb-3">
+          <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2.5rem', color: 'var(--navy)' }} className="mb-3">
             Post a Job
           </h1>
           <p style={{ color: 'var(--muted)' }}>
-            Reach Nigeria's top HR and business talent. Submissions are reviewed and published within 1–2 business days.
+            Reach Nigeria's top HR and business talent. Submissions are reviewed and published within 1â€“2 business days.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function PostAJobPage() {
                     background: step >= n ? 'var(--navy)' : 'var(--border)',
                     color: step >= n ? 'white' : 'var(--muted)',
                   }}>
-                  {step > n ? '✓' : n}
+                  {step > n ? 'âœ“' : n}
                 </div>
                 <span className="text-xs mt-1 hidden sm:block" style={{ color: step === n ? 'var(--navy)' : 'var(--muted)' }}>{label}</span>
               </div>
@@ -174,7 +174,7 @@ export default function PostAJobPage() {
               <button onClick={() => {
                 if (!form.submittedByName || !form.submittedByEmail) { setError('Name and email are required.'); return }
                 setError(''); setStep(2)
-              }} className="btn-gold px-8 py-2.5">Next →</button>
+              }} className="btn-gold px-8 py-2.5">Next â†’</button>
             </div>
           </div>
         )}
@@ -225,12 +225,12 @@ export default function PostAJobPage() {
                 <input type="date" value={form.deadline} onChange={e => set('deadline', e.target.value)} className="form-input" />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text)' }}>Min Salary (₦/month)</label>
+                <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text)' }}>Min Salary (â‚¦/month)</label>
                 <input type="number" value={form.salaryMin} onChange={e => set('salaryMin', e.target.value)}
                   className="form-input" placeholder="e.g. 300000" />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text)' }}>Max Salary (₦/month)</label>
+                <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text)' }}>Max Salary (â‚¦/month)</label>
                 <input type="number" value={form.salaryMax} onChange={e => set('salaryMax', e.target.value)}
                   className="form-input" placeholder="e.g. 600000" />
               </div>
@@ -257,12 +257,12 @@ export default function PostAJobPage() {
               </div>
             </div>
             <div className="flex justify-between mt-8">
-              <button onClick={() => setStep(1)} className="btn-outline px-6 py-2.5">← Back</button>
+              <button onClick={() => setStep(1)} className="btn-outline px-6 py-2.5">â† Back</button>
               <button onClick={() => {
                 if (!form.title || !form.companyName || !form.location || !form.industry)
                   { setError('Please fill in all required fields.'); return }
                 setError(''); setStep(3)
-              }} className="btn-gold px-8 py-2.5">Next →</button>
+              }} className="btn-gold px-8 py-2.5">Next â†’</button>
             </div>
           </div>
         )}
@@ -277,7 +277,7 @@ export default function PostAJobPage() {
                   Job Description * <span className="font-normal" style={{ color: 'var(--muted)' }}>(what the role involves)</span>
                 </label>
                 <textarea value={form.description} onChange={e => set('description', e.target.value)}
-                  rows={7} className="form-input" placeholder="Describe the role, team, and what the candidate will do day to day…" />
+                  rows={7} className="form-input" placeholder="Describe the role, team, and what the candidate will do day to dayâ€¦" />
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text)' }}>
@@ -291,15 +291,15 @@ export default function PostAJobPage() {
                   Responsibilities <span className="font-normal" style={{ color: 'var(--muted)' }}>(key duties)</span>
                 </label>
                 <textarea value={form.responsibilities} onChange={e => set('responsibilities', e.target.value)}
-                  rows={5} className="form-input" placeholder="Bullet list of main responsibilities…" />
+                  rows={5} className="form-input" placeholder="Bullet list of main responsibilitiesâ€¦" />
               </div>
             </div>
             <div className="flex justify-between mt-8">
-              <button onClick={() => setStep(2)} className="btn-outline px-6 py-2.5">← Back</button>
+              <button onClick={() => setStep(2)} className="btn-outline px-6 py-2.5">â† Back</button>
               <button onClick={() => {
                 if (!form.description) { setError('Job description is required.'); return }
                 setError(''); setStep(4)
-              }} className="btn-gold px-8 py-2.5">Review →</button>
+              }} className="btn-gold px-8 py-2.5">Review â†’</button>
             </div>
           </div>
         )}
@@ -314,7 +314,7 @@ export default function PostAJobPage() {
                 {[
                   ['Contact', form.submittedByName],
                   ['Email', form.submittedByEmail],
-                  ['Phone', form.submittedByPhone || '—'],
+                  ['Phone', form.submittedByPhone || 'â€”'],
                   ['Job Title', form.title],
                   ['Company', form.companyName],
                   ['Location', form.location],
@@ -322,7 +322,7 @@ export default function PostAJobPage() {
                   ['Job Type', form.jobType],
                   ['Level', form.experienceLevel],
                   ['Salary', form.salaryMin || form.salaryMax
-                    ? `₦${Number(form.salaryMin||0).toLocaleString()} – ₦${Number(form.salaryMax||0).toLocaleString()}/mo`
+                    ? `â‚¦${Number(form.salaryMin||0).toLocaleString()} â€“ â‚¦${Number(form.salaryMax||0).toLocaleString()}/mo`
                     : 'Not specified'],
                   ['Deadline', form.deadline || 'Not specified'],
                 ].map(([k, v]) => (
@@ -344,23 +344,23 @@ export default function PostAJobPage() {
 
               <div className="pt-4 border-t" style={{ borderColor: 'var(--border)' }}>
                 <p className="text-sm font-medium mb-1" style={{ color: 'var(--muted)' }}>Description preview:</p>
-                <p className="text-sm" style={{ color: 'var(--text)' }}>{form.description.slice(0, 200)}{form.description.length > 200 ? '…' : ''}</p>
+                <p className="text-sm" style={{ color: 'var(--text)' }}>{form.description.slice(0, 200)}{form.description.length > 200 ? 'â€¦' : ''}</p>
               </div>
             </div>
 
             <div className="card p-6 text-sm" style={{ background: '#fffbeb', borderColor: '#fcd34d' }}>
               <p style={{ color: '#92400e' }}>
-                <strong>What happens next:</strong> Our team will review your posting within 1–2 business days.
+                <strong>What happens next:</strong> Our team will review your posting within 1â€“2 business days.
                 You'll receive an email at <strong>{form.submittedByEmail}</strong> when it's approved and live,
                 or if we need any changes.
               </p>
             </div>
 
             <div className="flex justify-between">
-              <button onClick={() => setStep(3)} className="btn-outline px-6 py-2.5">← Edit</button>
+              <button onClick={() => setStep(3)} className="btn-outline px-6 py-2.5">â† Edit</button>
               <button onClick={handleSubmit} disabled={submitting}
                 className="btn-gold px-10 py-2.5 disabled:opacity-60 text-base font-semibold">
-                {submitting ? 'Submitting…' : 'Submit Job Posting'}
+                {submitting ? 'Submittingâ€¦' : 'Submit Job Posting'}
               </button>
             </div>
           </div>
@@ -369,3 +369,4 @@ export default function PostAJobPage() {
     </div>
   )
 }
+

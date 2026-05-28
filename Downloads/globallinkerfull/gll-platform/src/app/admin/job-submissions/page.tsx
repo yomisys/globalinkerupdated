@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect, useCallback } from 'react'
 import { CheckCircle, XCircle, AlertCircle, Mail, Phone, User, MapPin, Briefcase, Calendar, ExternalLink } from 'lucide-react'
@@ -77,7 +77,7 @@ export default function AdminJobSubmissionsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2rem', color: 'var(--navy)' }}>
+          <h1 style={{ fontFamily: 'Nunito, sans-serif', fontSize: '2rem', color: 'var(--navy)' }}>
             Job Submissions
           </h1>
           {pendingCount > 0 && (
@@ -151,7 +151,7 @@ export default function AdminJobSubmissionsPage() {
                   </div>
                   <div className="flex flex-wrap gap-4 mt-2 text-xs" style={{ color: 'var(--muted)' }}>
                     <span className="flex items-center gap-1"><MapPin size={11} />{job.location}</span>
-                    <span className="flex items-center gap-1"><Briefcase size={11} />{job.jobType} · {job.experienceLevel}</span>
+                    <span className="flex items-center gap-1"><Briefcase size={11} />{job.jobType} Â· {job.experienceLevel}</span>
                     {job.deadline && <span className="flex items-center gap-1"><Calendar size={11} />Deadline: {new Date(job.deadline).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                     {job.salaryVisible && job.salaryMin && (
                       <span>{formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency)}</span>
@@ -226,12 +226,12 @@ export default function AdminJobSubmissionsPage() {
                       {/* Notes */}
                       <div>
                         <label className="block text-sm mb-1.5" style={{ color: 'var(--text)' }}>
-                          Notes to client <span style={{ color: 'var(--muted)' }}>(optional — sent with approval or rejection)</span>
+                          Notes to client <span style={{ color: 'var(--muted)' }}>(optional â€” sent with approval or rejection)</span>
                         </label>
                         <textarea value={notes[job.id] ?? ''}
                           onChange={e => setNotes(n => ({ ...n, [job.id]: e.target.value }))}
                           rows={3} className="form-input text-sm"
-                          placeholder="e.g. We've featured this listing. Please send your company logo to hr@globallinkers.com…" />
+                          placeholder="e.g. We've featured this listing. Please send your company logo to hr@globallinkers.comâ€¦" />
                       </div>
 
                       {/* Action buttons */}
@@ -257,7 +257,7 @@ export default function AdminJobSubmissionsPage() {
                     <div className="rounded-xl p-4 text-sm" style={{ background: 'white', border: '1px solid var(--border)' }}>
                       <p className="font-medium mb-1" style={{ color: 'var(--navy)' }}>
                         Status: {job.submissionStatus}
-                        {job.submissionStatus === 'APPROVED' && ' — Live on job board'}
+                        {job.submissionStatus === 'APPROVED' && ' â€” Live on job board'}
                       </p>
                       {job.adminNotes && <p style={{ color: 'var(--muted)' }}>Notes: {job.adminNotes}</p>}
                     </div>
@@ -271,3 +271,4 @@ export default function AdminJobSubmissionsPage() {
     </div>
   )
 }
+
