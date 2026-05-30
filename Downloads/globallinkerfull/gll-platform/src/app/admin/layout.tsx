@@ -1,7 +1,7 @@
 ﻿import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Users, Briefcase, MessageSquare, LogOut, ClipboardList, Inbox } from 'lucide-react'
+import { LayoutDashboard, Users, Briefcase, MessageSquare, LogOut, ClipboardList, Inbox, BookOpen } from 'lucide-react'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
 
@@ -12,13 +12,17 @@ const NAV_BASE = [
   ['/admin/job-submissions', Inbox, 'Job Submissions'],
   ['/admin/applications', ClipboardList, 'Applications'],
   ['/admin/inquiries', MessageSquare, 'B2B Inquiries'],
+  ['/admin/learning', BookOpen, 'LMS'],
 ]
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
   if ((session?.user as any)?.role !== 'ADMIN') redirect('/')
 
-  const pendingSubmissions = await prisma.jobListing.count({ where: { submissionStatus: 'PENDING' } })
+  const [pendingSubmissions, pendingCourses] = await Promise.all([
+    prisma.jobListing.count({ where: { submissionStatus: 'PENDING' } }),
+    prisma.course.count({ where: { status: 'PENDING_REVIEW' } }),
+  ])
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background:'var(--bg)' }}>
@@ -39,6 +43,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               {href === '/admin/job-submissions' && pendingSubmissions > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full text-xs font-bold" style={{ background: '#F5A623', color: 'white' }}>
                   {pendingSubmissions}
+                </span>
+              )}
+              {href === '/admin/learning' && pendingCourses > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-xs font-bold" style={{ background: '#F5A623', color: 'white' }}>
+                  {pendingCourses}
                 </span>
               )}
             </Link>

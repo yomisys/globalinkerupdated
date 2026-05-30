@@ -25,6 +25,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-6">
             <Link href="/jobs" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Jobs</Link>
             <Link href="/network" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Network</Link>
+            <Link href="/learning" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Learning</Link>
             <Link href="/services" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Services</Link>
             <Link href="/talent-pool" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Join Talent Pool</Link>
             <Link href="/post-a-job" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Post a Job</Link>
@@ -58,6 +59,24 @@ export default function Navbar() {
                     >
                       Dashboard
                     </Link>
+                    <Link
+                      href="/learning/my-courses"
+                      className="block px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                      style={{ color: 'var(--text)' }}
+                      onClick={() => setUserMenuOpen(false)}
+                    >
+                      My Courses
+                    </Link>
+                    {((session.user as any)?.role === 'INSTRUCTOR' || (session.user as any)?.role === 'ADMIN') && (
+                      <Link
+                        href="/instructor"
+                        className="block px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                        style={{ color: 'var(--text)' }}
+                        onClick={() => setUserMenuOpen(false)}
+                      >
+                        Instructor Portal
+                      </Link>
+                    )}
                     {(session.user as any)?.role === 'ADMIN' && (
                       <Link
                         href="/admin"
@@ -95,6 +114,7 @@ export default function Navbar() {
         <div style={{ background: '#062870' }} className="md:hidden border-t border-white/10 px-4 py-4 space-y-3">
           <Link href="/jobs" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Jobs</Link>
           <Link href="/network" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Network</Link>
+          <Link href="/learning" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Learning</Link>
           <Link href="/services" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Services</Link>
           <Link href="/talent-pool" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Join Talent Pool</Link>
           <Link href="/contact" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Contact</Link>
