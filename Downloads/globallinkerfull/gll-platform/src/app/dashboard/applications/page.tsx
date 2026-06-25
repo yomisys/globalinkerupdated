@@ -120,13 +120,13 @@ export default async function ApplicationsPage() {
                             {app.job.title} <ExternalLink size={13} className="opacity-50" />
                           </Link>
                           <p className="text-sm mt-0.5" style={{ color: 'var(--muted)' }}>
-                            {app.job.companyName} Â· {app.job.location}
+                            {app.job.companyName} · {app.job.location}
                           </p>
                           <div className="flex flex-wrap gap-3 mt-1 text-xs" style={{ color: 'var(--muted)' }}>
                             <span>{app.job.jobType?.replace('_', '-')}</span>
                             <span>{app.job.experienceLevel}</span>
                             {app.job.salaryVisible && app.job.salaryMin && (
-                              <span>â‚¦{app.job.salaryMin.toLocaleString()} â€“ â‚¦{(app.job.salaryMax ?? 0).toLocaleString()}/mo</span>
+                              <span>₦{app.job.salaryMin.toLocaleString()} – ₦{(app.job.salaryMax ?? 0).toLocaleString()}/mo</span>
                             )}
                           </div>
                         </div>
@@ -149,11 +149,6 @@ export default async function ApplicationsPage() {
                     <p className="text-xs" style={{ color: 'var(--muted)' }}>
                       {STATUS_DESCRIPTIONS[app.status]}
                     </p>
-                    {app.notes && (
-                      <p className="text-xs ml-auto italic" style={{ color: 'var(--muted)' }}>
-                        Note: {app.notes}
-                      </p>
-                    )}
                   </div>
                 </div>
               ))}

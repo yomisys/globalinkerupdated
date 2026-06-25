@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { notify } from '@/lib/notify'
 
 export async function POST(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth()
@@ -27,5 +28,6 @@ export async function POST(_: NextRequest, { params }: { params: Promise<{ id: s
     prisma.profile.updateMany({ where: { userId: followerId }, data: { followingCount: { increment: 1 } } }),
     prisma.profile.updateMany({ where: { userId: followingId }, data: { followersCount: { increment: 1 } } }),
   ])
+  notify({ userId: followingId, actorId: followerId, type: 'FOLLOW' })
   return NextResponse.json({ following: true })
 }

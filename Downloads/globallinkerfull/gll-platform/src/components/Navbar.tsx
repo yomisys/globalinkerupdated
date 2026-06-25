@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useSession, signOut } from 'next-auth/react'
+import NavActions from '@/components/network/NavActions'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -20,7 +21,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center">
-            <Image src="/gll-logo-navy.jpg" alt="Global Linkers Ltd" width={200} height={52} className="object-contain" style={{ height: '42px', width: 'auto' }} />
+            <Image src="/gll-logo-on-navy.png" alt="Global Linkers Ltd — Recruitment and HR Services" width={213} height={51} priority className="object-contain" style={{ height: '46px', width: 'auto' }} />
           </Link>
           <div className="hidden md:flex items-center gap-6">
             <Link href="/jobs" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Jobs</Link>
@@ -32,6 +33,7 @@ export default function Navbar() {
             <Link href="/contact" className="text-sm font-medium text-white/80 hover:text-white transition-colors">Contact</Link>
           </div>
           <div className="hidden md:flex items-center gap-3">
+            {session && <NavActions />}
             {session ? (
               <div className="relative">
                 <button
@@ -118,6 +120,12 @@ export default function Navbar() {
           <Link href="/services" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Services</Link>
           <Link href="/talent-pool" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Join Talent Pool</Link>
           <Link href="/contact" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Contact</Link>
+          {session && (
+            <>
+              <Link href="/messages" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Messages</Link>
+              <Link href="/notifications" className="block text-sm font-medium text-white/80 hover:text-white py-2" onClick={() => setOpen(false)}>Notifications</Link>
+            </>
+          )}
           <div className="flex gap-3 pt-2">
             {session ? (
               <>

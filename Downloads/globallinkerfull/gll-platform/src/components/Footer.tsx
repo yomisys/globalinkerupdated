@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           <div className="lg:col-span-2">
             <div className="mb-4">
-              <Image src="/gll-logo-navy.jpg" alt="Global Linkers Ltd" width={220} height={56} className="object-contain" style={{ height: '48px', width: 'auto' }} />
+              <Image src="/gll-logo-on-navy.png" alt="Global Linkers Ltd — Recruitment and HR Services" width={233} height={56} className="object-contain" style={{ height: '54px', width: 'auto' }} />
             </div>
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">
               Nigeria&apos;s premier HR and recruitment platform. Bridging the gap between talent and opportunity since inception.

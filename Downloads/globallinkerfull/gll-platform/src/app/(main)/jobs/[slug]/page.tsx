@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
+import { auth } from '@/lib/auth'
 import { formatSalary, timeAgo } from '@/lib/utils'
 import { MapPin, Clock, Briefcase, Users, Calendar, Eye, Star } from 'lucide-react'
 import ApplyDialog from './ApplyDialog'
@@ -32,6 +33,16 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
 
   // Increment view count (fire and forget)
   prisma.jobListing.update({ where: { id: job.id }, data: { viewsCount: { increment: 1 } } }).catch(() => {})
+
+  const session = await auth()
+  let alreadyApplied = false
+  if (session?.user) {
+    const existing = await prisma.application.findUnique({
+      where: { jobId_applicantId: { jobId: job.id, applicantId: session.user.id } },
+      select: { id: true },
+    })
+    alreadyApplied = !!existing
+  }
 
   const related = await prisma.jobListing.findMany({
     where: { industry: job.industry, isActive: true, id: { not: job.id } },
@@ -139,7 +150,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
                   </div>
                 ))}
               </div>
-              <ApplyDialog jobId={job.id} jobTitle={job.title} />
+              <ApplyDialog jobId={job.id} jobTitle={job.title} alreadyApplied={alreadyApplied} />
               <CopyLinkButton />
             </div>
           </aside>

@@ -38,9 +38,13 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const session = await auth()
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  // `notes` is intentionally excluded — it's internal admin commentary.
   const applications = await prisma.application.findMany({
     where: { applicantId: session.user.id },
-    include: { job: { select: { title:true, companyName:true, location:true, jobType:true } } },
+    select: {
+      id: true, status: true, appliedAt: true, coverLetter: true, cvUrl: true,
+      job: { select: { title:true, companyName:true, location:true, jobType:true } },
+    },
     orderBy: { appliedAt: 'desc' },
   })
   return NextResponse.json({ applications })

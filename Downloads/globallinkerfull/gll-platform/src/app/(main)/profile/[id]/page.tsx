@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { MapPin, Globe, Linkedin, Edit, UserPlus, UserCheck, Briefcase, ThumbsUp, MessageCircle, ExternalLink, Award } from 'lucide-react'
+import { MapPin, Globe, Linkedin, Edit, UserPlus, UserCheck, Briefcase, ThumbsUp, MessageCircle, ExternalLink, Award, MessageSquare } from 'lucide-react'
 import { timeAgo, INDUSTRIES } from '@/lib/utils'
 
 const POST_TYPE_ICONS: Record<string, string> = {
@@ -95,15 +95,21 @@ export default function ProfilePage() {
                     <Edit size={14} /> Edit Profile
                   </Link>
                 ) : (
-                  <button onClick={toggleFollow} disabled={toggling}
-                    className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all disabled:opacity-60"
-                    style={{
-                      background: following ? 'var(--bg)' : 'var(--navy)',
-                      color: following ? 'var(--navy)' : 'white',
-                      border: following ? '1px solid var(--border)' : 'none',
-                    }}>
-                    {following ? <><UserCheck size={15} /> Following</> : <><UserPlus size={15} /> Follow</>}
-                  </button>
+                  <>
+                    <Link href={session ? `/messages?to=${id}` : '/login'}
+                      className="btn-outline flex items-center gap-2 px-4 py-2 text-sm">
+                      <MessageSquare size={14} /> Message
+                    </Link>
+                    <button onClick={toggleFollow} disabled={toggling}
+                      className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all disabled:opacity-60"
+                      style={{
+                        background: following ? 'var(--bg)' : 'var(--navy)',
+                        color: following ? 'var(--navy)' : 'white',
+                        border: following ? '1px solid var(--border)' : 'none',
+                      }}>
+                      {following ? <><UserCheck size={15} /> Following</> : <><UserPlus size={15} /> Follow</>}
+                    </button>
+                  </>
                 )}
               </div>
             </div>

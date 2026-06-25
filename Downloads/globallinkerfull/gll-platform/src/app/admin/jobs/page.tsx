@@ -69,7 +69,7 @@ export default function AdminJobsPage() {
       <div className="card p-4 mb-6 flex flex-wrap gap-3 items-center">
         <input value={q} onChange={e => setQ(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && fetchJobs()}
-          placeholder="Search title or companyâ€¦" className="form-input flex-1 min-w-48 text-sm" />
+          placeholder="Search title or company…" className="form-input flex-1 min-w-48 text-sm" />
         <select value={status} onChange={e => setStatus(e.target.value)} className="form-input text-sm w-36">
           <option value="">All Status</option>
           <option value="active">Active</option>
@@ -107,10 +107,14 @@ export default function AdminJobsPage() {
                   <td className="px-4 py-3 whitespace-nowrap text-xs">{job.jobType}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-xs">{job.experienceLevel}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-xs">
-                    {job.salaryVisible ? formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency) : 'â€”'}
+                    {job.salaryVisible ? formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency) : '—'}
                   </td>
-                  <td className="px-4 py-3 text-center font-semibold" style={{ color: 'var(--navy)' }}>
-                    {job._count?.applications ?? 0}
+                  <td className="px-4 py-3 text-center">
+                    <Link href={`/admin/applications?jobId=${job.id}`}
+                      className="font-semibold hover:underline" style={{ color: 'var(--navy)' }}
+                      title="View applicants">
+                      {job._count?.applications ?? 0}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-center">
                     <button onClick={() => toggleFeatured(job.id, job.isFeatured)}
@@ -152,16 +156,16 @@ export default function AdminJobsPage() {
         {!loading && jobs.length === 0 && (
           <div className="text-center py-12" style={{ color: 'var(--muted)' }}>
             No jobs found.{' '}
-            <Link href="/admin/jobs/new" style={{ color: 'var(--gold)' }}>Add the first one â†’</Link>
+            <Link href="/admin/jobs/new" style={{ color: 'var(--gold)' }}>Add the first one →</Link>
           </div>
         )}
       </div>
 
       {pages > 1 && (
         <div className="flex justify-center gap-2 mt-6">
-          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">â† Prev</button>
+          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">← Prev</button>
           <span className="px-4 py-2 text-sm" style={{ color: 'var(--muted)' }}>Page {page} of {pages}</span>
-          <button disabled={page >= pages} onClick={() => setPage(p => p + 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">Next â†’</button>
+          <button disabled={page >= pages} onClick={() => setPage(p => p + 1)} className="btn-outline px-4 py-2 text-sm disabled:opacity-50">Next →</button>
         </div>
       )}
     </div>

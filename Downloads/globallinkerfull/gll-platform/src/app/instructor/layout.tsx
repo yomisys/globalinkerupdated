@@ -20,7 +20,7 @@ export default async function InstructorLayout({ children }: { children: React.R
       <aside className="w-60 flex-shrink-0 flex flex-col" style={{ background: 'var(--navy)' }}>
         <div className="p-5 border-b" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/gll-logo.jpg" alt="GLL" width={70} height={32} className="rounded-lg object-contain bg-white" />
+            <Image src="/gll-icon-on-navy.png" alt="GLL" width={36} height={36} className="object-contain" style={{ width: '36px', height: '36px' }} />
             <span style={{ color: 'var(--gold)', fontFamily: 'Nunito, sans-serif', fontWeight: 700, fontSize: '0.9rem' }}>
               Instructor
             </span>

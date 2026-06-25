@@ -34,7 +34,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-block mb-6">
-            <Image src="/gll-logo.jpg" alt="Global Linkers Ltd" width={220} height={56} className="rounded-xl object-contain mx-auto" />
+            <Image src="/gll-logo-on-light.png" alt="Global Linkers Ltd — Recruitment and HR Services" width={233} height={56} className="object-contain mx-auto" style={{ height: '56px', width: 'auto' }} />
           </Link>
           <h1 style={{ fontFamily:'Nunito, sans-serif', fontSize:'1.75rem', color:'var(--text)' }}>Welcome back</h1>
           <p className="text-sm mt-1" style={{ color:'var(--muted)' }}>Sign in to your GLL account</p>

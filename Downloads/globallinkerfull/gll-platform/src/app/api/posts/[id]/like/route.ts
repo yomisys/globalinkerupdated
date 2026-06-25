@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { notify } from '@/lib/notify'
 
 export async function POST(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth()
@@ -15,9 +16,10 @@ export async function POST(_: NextRequest, { params }: { params: Promise<{ id: s
     ])
     return NextResponse.json({ liked: false })
   }
-  await prisma.$transaction([
+  const [, post] = await prisma.$transaction([
     prisma.postLike.create({ data: { postId, userId } }),
     prisma.post.update({ where: { id: postId }, data: { likesCount: { increment: 1 } } }),
   ])
+  notify({ userId: post.authorId, actorId: userId, type: 'LIKE', postId })
   return NextResponse.json({ liked: true })
 }

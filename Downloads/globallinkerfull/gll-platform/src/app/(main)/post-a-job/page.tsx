@@ -1,9 +1,9 @@
 ﻿'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { INDUSTRIES } from '@/lib/utils'
-import { CheckCircle, X, Briefcase, Building2, Mail, Phone, User } from 'lucide-react'
+import { CheckCircle, X, Briefcase, Building2, Mail, Phone, User, Paperclip, Sparkles, Loader2, FileText } from 'lucide-react'
 
 const JOB_TYPES = [
   { value: 'FULL_TIME', label: 'Full-time' },
@@ -28,6 +28,11 @@ export default function PostAJobPage() {
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
   const [skillInput, setSkillInput] = useState('')
+  const [attachment, setAttachment] = useState<{ name: string; url: string } | null>(null)
+  const [attachedFile, setAttachedFile] = useState<File | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [aiBusy, setAiBusy] = useState<'' | 'generate' | 'extract'>('')
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [form, setForm] = useState({
     // Contact
@@ -51,6 +56,68 @@ export default function PostAJobPage() {
     setSkillInput('')
   }
 
+  async function handleAttach(file: File) {
+    setError('')
+    setUploading(true)
+    const fd = new FormData()
+    fd.append('file', file)
+    const res = await fetch('/api/jobs/submit/upload', { method: 'POST', body: fd })
+    setUploading(false)
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}))
+      setError(d.error ?? 'Upload failed. Please try again.')
+      return
+    }
+    const { url } = await res.json()
+    setAttachment({ name: file.name, url })
+    setAttachedFile(file)
+  }
+
+  async function aiGenerate() {
+    setError('')
+    setAiBusy('generate')
+    try {
+      const res = await fetch('/api/ai/job-description', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: form.title, companyName: form.companyName, location: form.location,
+          industry: form.industry, jobType: form.jobType,
+          experienceLevel: form.experienceLevel, skills: form.skillsRequired,
+        }),
+      })
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        setError(d.error ?? 'AI generation failed. Please try again.')
+        return
+      }
+      const d = await res.json()
+      setForm(f => ({ ...f, description: d.description, requirements: d.requirements, responsibilities: d.responsibilities }))
+    } finally {
+      setAiBusy('')
+    }
+  }
+
+  async function aiExtract() {
+    if (!attachedFile) return
+    setError('')
+    setAiBusy('extract')
+    try {
+      const fd = new FormData()
+      fd.append('file', attachedFile)
+      const res = await fetch('/api/ai/job-description', { method: 'POST', body: fd })
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        setError(d.error ?? 'AI extraction failed. Please try again.')
+        return
+      }
+      const d = await res.json()
+      setForm(f => ({ ...f, description: d.description, requirements: d.requirements, responsibilities: d.responsibilities }))
+    } finally {
+      setAiBusy('')
+    }
+  }
+
   async function handleSubmit() {
     setError('')
     setSubmitting(true)
@@ -61,6 +128,7 @@ export default function PostAJobPage() {
         ...form,
         salaryMin: form.salaryMin ? Number(form.salaryMin) : null,
         salaryMax: form.salaryMax ? Number(form.salaryMax) : null,
+        attachmentUrl: attachment?.url ?? null,
       }),
     })
     setSubmitting(false)
@@ -271,6 +339,61 @@ export default function PostAJobPage() {
         {step === 3 && (
           <div className="card p-8">
             <h2 className="font-semibold text-lg mb-6" style={{ color: 'var(--navy)' }}>Job Description</h2>
+
+            {/* Attach job description document */}
+            <div className="rounded-xl p-4 mb-5" style={{ background: 'var(--bg)', border: '1px dashed var(--border)' }}>
+              <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx" className="hidden"
+                onChange={e => { const f = e.target.files?.[0]; if (f) handleAttach(f); e.target.value = '' }} />
+              {attachment ? (
+                <div className="flex items-center gap-3 flex-wrap">
+                  <FileText size={18} style={{ color: 'var(--navy)' }} />
+                  <span className="text-sm font-medium flex-1 min-w-0 truncate" style={{ color: 'var(--text)' }}>{attachment.name}</span>
+                  {attachedFile?.type === 'application/pdf' && (
+                    <button type="button" onClick={aiExtract} disabled={!!aiBusy}
+                      className="btn-navy px-4 py-2 text-xs disabled:opacity-60">
+                      {aiBusy === 'extract'
+                        ? <><Loader2 size={13} className="animate-spin" /> Extracting…</>
+                        : <><Sparkles size={13} /> Fill fields with AI</>}
+                    </button>
+                  )}
+                  <button type="button" onClick={() => { setAttachment(null); setAttachedFile(null) }}
+                    className="text-xs flex items-center gap-1" style={{ color: 'var(--muted)' }}>
+                    <X size={13} /> Remove
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-3 flex-wrap">
+                  <Paperclip size={18} style={{ color: 'var(--muted)' }} />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium" style={{ color: 'var(--text)' }}>Have a job description document?</p>
+                    <p className="text-xs" style={{ color: 'var(--muted)' }}>Attach a PDF or Word file (max 5MB) — it will be sent to our team with your submission.</p>
+                  </div>
+                  <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading}
+                    className="btn-outline px-4 py-2 text-xs disabled:opacity-60">
+                    {uploading ? <><Loader2 size={13} className="animate-spin" /> Uploading…</> : 'Attach File'}
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* AI draft */}
+            <div className="flex items-center justify-between gap-3 mb-4 flex-wrap rounded-xl p-4"
+              style={{ background: 'linear-gradient(135deg, rgba(10,61,145,0.05), rgba(242,183,5,0.08))', border: '1px solid var(--border)' }}>
+              <div className="flex items-center gap-2.5">
+                <Sparkles size={18} style={{ color: 'var(--gold-dark)' }} />
+                <div>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--navy)' }}>Let AI write it for you</p>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>Drafts all three sections from the job details you entered — edit freely afterwards.</p>
+                </div>
+              </div>
+              <button type="button" onClick={aiGenerate} disabled={!!aiBusy}
+                className="btn-gold px-5 py-2 text-sm disabled:opacity-60">
+                {aiBusy === 'generate'
+                  ? <><Loader2 size={14} className="animate-spin" /> Writing…</>
+                  : <><Sparkles size={14} /> Write with AI</>}
+              </button>
+            </div>
+
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text)' }}>
@@ -325,6 +448,7 @@ export default function PostAJobPage() {
                     ? `â‚¦${Number(form.salaryMin||0).toLocaleString()} â€“ â‚¦${Number(form.salaryMax||0).toLocaleString()}/mo`
                     : 'Not specified'],
                   ['Deadline', form.deadline || 'Not specified'],
+                  ['Attachment', attachment?.name ?? 'None'],
                 ].map(([k, v]) => (
                   <div key={k}>
                     <span className="font-medium" style={{ color: 'var(--muted)' }}>{k}: </span>

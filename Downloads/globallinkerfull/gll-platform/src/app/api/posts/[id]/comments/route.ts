@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { notify } from '@/lib/notify'
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id: postId } = await params
@@ -36,5 +37,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     }),
     prisma.post.update({ where: { id: postId }, data: { commentsCount: { increment: 1 } } }),
   ])
+
+  // Notify the post author of a comment, or the parent comment's author of a reply
+  if (parentId) {
+    const parent = await prisma.postComment.findUnique({ where: { id: parentId }, select: { authorId: true } })
+    if (parent) notify({ userId: parent.authorId, actorId: session.user.id, type: 'REPLY', postId, commentId: comment.id })
+  } else {
+    const post = await prisma.post.findUnique({ where: { id: postId }, select: { authorId: true } })
+    if (post) notify({ userId: post.authorId, actorId: session.user.id, type: 'COMMENT', postId, commentId: comment.id })
+  }
+
   return NextResponse.json({ comment }, { status: 201 })
 }

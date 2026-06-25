@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { Suspense, useState, useEffect, useCallback } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import JobCard from '@/components/JobCard'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
@@ -14,7 +14,7 @@ const EXP_LEVELS = [
   ['ENTRY','Entry Level'],['MID','Mid Level'],['SENIOR','Senior'],['LEAD','Lead'],['EXECUTIVE','Executive'],
 ]
 
-export default function JobsPage() {
+function JobsPageContent() {
   const sp = useSearchParams()
   const router = useRouter()
   const [jobs, setJobs] = useState<any[]>([])
@@ -180,5 +180,13 @@ export default function JobsPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function JobsPage() {
+  return (
+    <Suspense>
+      <JobsPageContent />
+    </Suspense>
   )
 }

@@ -13,6 +13,7 @@ export async function POST(req: NextRequest) {
     salaryMin, salaryMax, salaryCurrency = 'NGN', salaryVisible = true,
     skillsRequired = [], deadline,
     submittedByName, submittedByEmail, submittedByPhone,
+    attachmentUrl,
   } = body
 
   if (!title || !companyName || !location || !jobType || !experienceLevel ||
@@ -46,6 +47,7 @@ export async function POST(req: NextRequest) {
       submittedByName,
       submittedByEmail,
       submittedByPhone: submittedByPhone || null,
+      attachmentUrl: attachmentUrl || null,
     },
   })
 

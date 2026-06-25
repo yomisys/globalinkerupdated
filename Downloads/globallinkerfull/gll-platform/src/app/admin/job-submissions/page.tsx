@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useState, useEffect, useCallback } from 'react'
 import { CheckCircle, XCircle, AlertCircle, Mail, Phone, User, MapPin, Briefcase, Calendar, ExternalLink } from 'lucide-react'
@@ -19,11 +19,41 @@ const STATUS_BADGE: Record<string, string> = {
   CHANGES_REQUESTED: 'badge-purple',
 }
 
+type SubmissionAction = 'approve' | 'reject' | 'request_changes'
+
+interface JobSubmission {
+  id: string
+  title: string
+  companyName: string
+  location: string
+  jobType: string
+  experienceLevel: string
+  description: string
+  requirements: string | null
+  responsibilities: string | null
+  skillsRequired: string[]
+  salaryVisible: boolean
+  salaryMin: number | null
+  salaryMax: number | null
+  salaryCurrency: string
+  deadline: string | null
+  submissionStatus: string
+  adminNotes: string | null
+  isFeatured: boolean
+  isGllManaged: boolean
+  submittedByName: string
+  submittedByEmail: string
+  submittedByPhone: string | null
+  attachmentUrl: string | null
+  createdAt: string
+}
+
 export default function AdminJobSubmissionsPage() {
-  const [jobs, setJobs] = useState<any[]>([])
+  const [jobs, setJobs] = useState<JobSubmission[]>([])
   const [total, setTotal] = useState(0)
   const [pendingCount, setPendingCount] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState('PENDING')
   const [expanded, setExpanded] = useState<string | null>(null)
   const [processing, setProcessing] = useState<string | null>(null)
@@ -32,37 +62,47 @@ export default function AdminJobSubmissionsPage() {
 
   const fetchJobs = useCallback(async () => {
     setLoading(true)
-    const res = await fetch(`/api/admin/job-submissions?status=${statusFilter}`)
-    const data = await res.json()
-    setJobs(data.jobs ?? [])
-    setTotal(data.total ?? 0)
-    setPendingCount(data.pendingCount ?? 0)
+    setError(null)
+    try {
+      const res = await fetch(`/api/admin/job-submissions?status=${statusFilter}`)
+      if (!res.ok) throw new Error('Failed to load submissions')
+      const data = await res.json()
+      setJobs(data.jobs ?? [])
+      setTotal(data.total ?? 0)
+      setPendingCount(data.pendingCount ?? 0)
+      const initFlags: Record<string, { isFeatured: boolean; isGllManaged: boolean }> = {}
+      ;(data.jobs ?? []).forEach((j: JobSubmission) => {
+        initFlags[j.id] = { isFeatured: j.isFeatured, isGllManaged: j.isGllManaged }
+      })
+      setFlags(f => ({ ...initFlags, ...f }))
+    } catch (e: any) {
+      setError(e.message)
+    }
     setLoading(false)
-    // init flags for each job
-    const initFlags: Record<string, any> = {}
-    ;(data.jobs ?? []).forEach((j: any) => {
-      initFlags[j.id] = { isFeatured: j.isFeatured, isGllManaged: j.isGllManaged }
-    })
-    setFlags(f => ({ ...initFlags, ...f }))
   }, [statusFilter])
 
   useEffect(() => { fetchJobs() }, [fetchJobs])
 
-  async function act(id: string, action: string) {
+  async function act(id: string, action: SubmissionAction) {
     setProcessing(id)
-    await fetch(`/api/admin/job-submissions/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action,
-        adminNotes: notes[id] ?? '',
-        isFeatured: flags[id]?.isFeatured ?? false,
-        isGllManaged: flags[id]?.isGllManaged ?? false,
-      }),
-    })
+    try {
+      const res = await fetch(`/api/admin/job-submissions/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          adminNotes: notes[id] ?? '',
+          isFeatured: flags[id]?.isFeatured ?? false,
+          isGllManaged: flags[id]?.isGllManaged ?? false,
+        }),
+      })
+      if (!res.ok) throw new Error('Action failed')
+      setExpanded(null)
+      fetchJobs()
+    } catch (e: any) {
+      setError(e.message)
+    }
     setProcessing(null)
-    setExpanded(null)
-    fetchJobs()
   }
 
   function flagVal(id: string, field: 'isFeatured' | 'isGllManaged') {
@@ -92,7 +132,13 @@ export default function AdminJobSubmissionsPage() {
         </a>
       </div>
 
-      {/* Status tabs */}
+      {error && (
+        <div className="flex items-center gap-3 p-4 rounded-xl mb-6 text-sm" style={{ background: '#fef2f2', color: '#dc2626' }}>
+          <AlertCircle size={16} /> {error}
+          <button onClick={fetchJobs} className="ml-auto underline">Retry</button>
+        </div>
+      )}
+
       <div className="flex gap-2 mb-6 flex-wrap">
         {STATUS_TABS.map(tab => (
           <button key={tab.value}
@@ -130,7 +176,6 @@ export default function AdminJobSubmissionsPage() {
         <div className="space-y-4">
           {jobs.map(job => (
             <div key={job.id} className="card overflow-hidden">
-              {/* Summary row */}
               <div className="p-5 flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-white flex-shrink-0 text-lg"
                   style={{ background: 'var(--navy)' }}>
@@ -151,13 +196,12 @@ export default function AdminJobSubmissionsPage() {
                   </div>
                   <div className="flex flex-wrap gap-4 mt-2 text-xs" style={{ color: 'var(--muted)' }}>
                     <span className="flex items-center gap-1"><MapPin size={11} />{job.location}</span>
-                    <span className="flex items-center gap-1"><Briefcase size={11} />{job.jobType} Â· {job.experienceLevel}</span>
+                    <span className="flex items-center gap-1"><Briefcase size={11} />{job.jobType} · {job.experienceLevel}</span>
                     {job.deadline && <span className="flex items-center gap-1"><Calendar size={11} />Deadline: {new Date(job.deadline).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                     {job.salaryVisible && job.salaryMin && (
                       <span>{formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency)}</span>
                     )}
                   </div>
-                  {/* Submitter */}
                   <div className="flex flex-wrap gap-4 mt-2 text-xs" style={{ color: 'var(--muted)' }}>
                     <span className="flex items-center gap-1"><User size={11} />{job.submittedByName}</span>
                     <span className="flex items-center gap-1"><Mail size={11} />{job.submittedByEmail}</span>
@@ -171,10 +215,8 @@ export default function AdminJobSubmissionsPage() {
                 </button>
               </div>
 
-              {/* Expanded review panel */}
               {expanded === job.id && (
                 <div className="border-t px-5 pb-6 pt-5 space-y-5" style={{ borderColor: 'var(--border)', background: '#fafafa' }}>
-                  {/* Job content preview */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <p className="text-xs font-semibold mb-2 uppercase tracking-wide" style={{ color: 'var(--muted)' }}>Description</p>
@@ -201,15 +243,22 @@ export default function AdminJobSubmissionsPage() {
                           </div>
                         </div>
                       )}
+                      {job.attachmentUrl && (
+                        <div>
+                          <p className="text-xs font-semibold mb-1 uppercase tracking-wide" style={{ color: 'var(--muted)' }}>Attached Document</p>
+                          <a href={job.attachmentUrl} target="_blank" rel="noopener noreferrer"
+                            className="text-sm font-medium underline" style={{ color: 'var(--navy)' }}>
+                            View job description document
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Admin controls */}
                   {job.submissionStatus === 'PENDING' || job.submissionStatus === 'CHANGES_REQUESTED' ? (
                     <div className="rounded-xl p-5 space-y-4" style={{ background: 'white', border: '1px solid var(--border)' }}>
                       <p className="text-sm font-semibold" style={{ color: 'var(--navy)' }}>Admin Decision</p>
 
-                      {/* Approval flags */}
                       <div className="flex gap-6">
                         <label className="flex items-center gap-2 cursor-pointer text-sm">
                           <input type="checkbox" checked={flagVal(job.id, 'isFeatured')}
@@ -223,23 +272,21 @@ export default function AdminJobSubmissionsPage() {
                         </label>
                       </div>
 
-                      {/* Notes */}
                       <div>
                         <label className="block text-sm mb-1.5" style={{ color: 'var(--text)' }}>
-                          Notes to client <span style={{ color: 'var(--muted)' }}>(optional â€” sent with approval or rejection)</span>
+                          Notes to client <span style={{ color: 'var(--muted)' }}>(optional — sent with approval or rejection)</span>
                         </label>
                         <textarea value={notes[job.id] ?? ''}
                           onChange={e => setNotes(n => ({ ...n, [job.id]: e.target.value }))}
                           rows={3} className="form-input text-sm"
-                          placeholder="e.g. We've featured this listing. Please send your company logo to hr@globallinkers.comâ€¦" />
+                          placeholder="e.g. We've featured this listing. Please send your company logo to hr@globallinkers.com…" />
                       </div>
 
-                      {/* Action buttons */}
                       <div className="flex gap-3 flex-wrap">
                         <button onClick={() => act(job.id, 'approve')} disabled={processing === job.id}
                           className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60 transition-all"
                           style={{ background: '#dcfce7', color: '#15803d' }}>
-                          <CheckCircle size={15} /> Approve & Publish
+                          <CheckCircle size={15} /> Approve &amp; Publish
                         </button>
                         <button onClick={() => act(job.id, 'request_changes')} disabled={processing === job.id}
                           className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60 transition-all"
@@ -257,7 +304,7 @@ export default function AdminJobSubmissionsPage() {
                     <div className="rounded-xl p-4 text-sm" style={{ background: 'white', border: '1px solid var(--border)' }}>
                       <p className="font-medium mb-1" style={{ color: 'var(--navy)' }}>
                         Status: {job.submissionStatus}
-                        {job.submissionStatus === 'APPROVED' && ' â€” Live on job board'}
+                        {job.submissionStatus === 'APPROVED' && ' — Live on job board'}
                       </p>
                       {job.adminNotes && <p style={{ color: 'var(--muted)' }}>Notes: {job.adminNotes}</p>}
                     </div>
@@ -271,4 +318,3 @@ export default function AdminJobSubmissionsPage() {
     </div>
   )
 }
-

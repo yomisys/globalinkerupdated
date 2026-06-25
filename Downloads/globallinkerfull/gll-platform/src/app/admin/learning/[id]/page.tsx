@@ -3,7 +3,34 @@
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Check, X, BookOpen } from 'lucide-react'
+import { ArrowLeft, Check, X, AlertCircle } from 'lucide-react'
+
+interface CourseLesson {
+  id: string
+  title: string
+  type: string
+  durationMin: number | null
+}
+
+interface CourseModule {
+  id: string
+  title: string
+  lessons: CourseLesson[]
+}
+
+interface CourseDetail {
+  id: string
+  title: string
+  status: string
+  description: string
+  category: string
+  level: string
+  isFree: boolean
+  price: number
+  adminNotes: string | null
+  instructor: { name: string; email: string } | null
+  modules: CourseModule[]
+}
 
 const STATUS_BADGE: Record<string, string> = {
   DRAFT: 'badge-amber', PENDING_REVIEW: 'badge-blue', PUBLISHED: 'badge-green', ARCHIVED: 'badge-red',
@@ -12,37 +39,56 @@ const STATUS_BADGE: Record<string, string> = {
 export default function AdminCourseReviewPage() {
   const { id } = useParams()
   const router = useRouter()
-  const [course, setCourse] = useState<any>(null)
+  const [course, setCourse] = useState<CourseDetail | null>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [adminNotes, setAdminNotes] = useState('')
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState('')
 
   useEffect(() => {
-    fetch(`/api/instructor/courses/${id}`)
-      .then(r => r.json())
+    fetch(`/api/admin/courses/${id}`)
+      .then(r => {
+        if (!r.ok) throw new Error(`Failed to load course (${r.status})`)
+        return r.json()
+      })
       .then(d => { setCourse(d); setAdminNotes(d.adminNotes ?? ''); setLoading(false) })
+      .catch(e => { setError(e.message); setLoading(false) })
   }, [id])
 
   async function updateStatus(status: string) {
     setSaving(true)
-    const res = await fetch(`/api/admin/courses/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status, adminNotes }),
-    })
-    if (res.ok) {
+    setMsg('')
+    try {
+      const res = await fetch(`/api/admin/courses/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, adminNotes }),
+      })
+      if (!res.ok) throw new Error('Failed to update course')
       const d = await res.json()
-      setCourse((p: any) => ({ ...p, ...d }))
-      setMsg(`Course ${status === 'PUBLISHED' ? 'approved and published' : status === 'ARCHIVED' ? 'archived' : 'status updated'}.`)
+      setCourse(p => p ? { ...p, ...d } : p)
+      setMsg(`Course ${status === 'PUBLISHED' ? 'approved and published' : status === 'ARCHIVED' ? 'archived' : 'updated'}.`)
+    } catch (e: any) {
+      setMsg(e.message)
     }
     setSaving(false)
   }
 
   if (loading) return <div className="p-8 text-center" style={{ color: 'var(--muted)' }}>Loading...</div>
+
+  if (error) return (
+    <div className="p-8 max-w-xl">
+      <div className="flex items-center gap-3 p-4 rounded-xl mb-4" style={{ background: '#fef2f2', color: '#dc2626' }}>
+        <AlertCircle size={16} /> {error}
+      </div>
+      <Link href="/admin/learning" className="btn-outline">← Back to List</Link>
+    </div>
+  )
+
   if (!course) return null
 
-  const totalLessons = course.modules?.reduce((s: number, m: any) => s + m.lessons.length, 0) ?? 0
+  const totalLessons = course.modules?.reduce((s, m) => s + m.lessons.length, 0) ?? 0
 
   return (
     <div className="p-8 max-w-4xl">
@@ -55,17 +101,18 @@ export default function AdminCourseReviewPage() {
       </div>
 
       {msg && (
-        <div className="mb-4 px-4 py-3 rounded-xl text-sm flex items-center gap-2" style={{ background: '#d1fae5', color: '#065f46' }}>
+        <div className="mb-4 px-4 py-3 rounded-xl text-sm flex items-center gap-2"
+          style={{ background: msg.includes('Failed') ? '#fef2f2' : '#d1fae5', color: msg.includes('Failed') ? '#dc2626' : '#065f46' }}>
           <Check size={14} /> {msg}
         </div>
       )}
 
       <div className="grid grid-cols-3 gap-4 mb-6">
         {[
-          ['Instructor', course.instructor?.name],
+          ['Instructor', course.instructor?.name ?? '—'],
           ['Category', course.category],
           ['Level', course.level],
-          ['Price', course.isFree ? 'Free' : `₦${course.price.toLocaleString()}`],
+          ['Price', course.isFree ? 'Free' : `₦${course.price?.toLocaleString()}`],
           ['Modules', course.modules?.length ?? 0],
           ['Lessons', totalLessons],
         ].map(([k, v]) => (
@@ -85,11 +132,11 @@ export default function AdminCourseReviewPage() {
         <div className="card p-6 mb-6">
           <h2 className="font-semibold mb-4" style={{ color: 'var(--navy)' }}>Curriculum ({totalLessons} lessons)</h2>
           <div className="space-y-3">
-            {course.modules.map((mod: any) => (
+            {course.modules.map(mod => (
               <div key={mod.id}>
                 <p className="font-semibold text-sm mb-1.5" style={{ color: 'var(--navy)' }}>{mod.title}</p>
                 <div className="space-y-1 pl-4">
-                  {mod.lessons.map((l: any) => (
+                  {mod.lessons.map(l => (
                     <div key={l.id} className="flex items-center gap-2 text-xs" style={{ color: 'var(--muted)' }}>
                       <span className="w-12 text-center px-1 py-0.5 rounded text-xs" style={{ background: 'var(--bg)' }}>{l.type}</span>
                       <span>{l.title}</span>

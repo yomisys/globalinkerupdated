@@ -58,6 +58,57 @@ export async function notifyAdminB2B(company: string, contact: string, email: st
   })
 }
 
+const STATUS_MESSAGES: Record<string, { subject: string; body: string }> = {
+  REVIEWING: {
+    subject: 'Your application is under review',
+    body: 'is now being reviewed by the hiring team.',
+  },
+  SHORTLISTED: {
+    subject: "You've been shortlisted!",
+    body: 'has been <strong>shortlisted</strong>. The hiring team will be in touch with next steps.',
+  },
+  INTERVIEW: {
+    subject: "You've been invited to interview!",
+    body: 'has progressed to the <strong>interview stage</strong>. Expect an email or call to schedule your interview.',
+  },
+  OFFERED: {
+    subject: 'Congratulations — you have an offer!',
+    body: 'has resulted in a <strong>job offer</strong>. The hiring team will contact you with details.',
+  },
+  HIRED: {
+    subject: 'Congratulations on your new role!',
+    body: 'was successful — <strong>welcome aboard</strong>!',
+  },
+  REJECTED: {
+    subject: 'Update on your application',
+    body: 'was not successful this time. Don’t be discouraged — new roles are posted regularly.',
+  },
+}
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+export async function sendApplicationStatusUpdate(
+  name: string, email: string, jobTitle: string, company: string, status: string, details?: string
+) {
+  const msg = STATUS_MESSAGES[status]
+  if (!msg) return
+  const detailsBlock = details?.trim()
+    ? `<div style="background:#F7F8FC;border-left:4px solid #F5A623;padding:14px 18px;margin:16px 0;border-radius:8px;white-space:pre-wrap">${escapeHtml(details.trim())}</div>`
+    : ''
+  await transport.sendMail({
+    from: process.env.SMTP_FROM, to: email,
+    subject: `${msg.subject} — ${jobTitle} at ${company}`,
+    html: wrap(`<p>Hi <strong>${name}</strong>,</p>
+      <p>Your application for <strong>${jobTitle}</strong> at <strong>${company}</strong> ${msg.body}</p>
+      ${detailsBlock}
+      <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard/applications"
+         style="display:inline-block;margin-top:16px;background:#1C3A6E;color:white;padding:10px 24px;border-radius:8px;font-weight:700;text-decoration:none">
+        Track Application
+      </a>`),
+  })
+}
+
 export async function sendApplicationConfirmation(name: string, email: string, jobTitle: string, company: string) {
   await transport.sendMail({
     from: process.env.SMTP_FROM, to: email,
